@@ -131,7 +131,7 @@ function selectAnswer(e){
     })
     nextButton.style.display = "block";
 
-     // auto go to next question after 5 seconds
+     // auto go to next question after 5 seconds the result is shown for watching 
     clearTimeout(autoNextTimer);
     autoNextTimer = setTimeout(handleNextButton, 5000);
 }
