@@ -2,10 +2,10 @@ const questions = [
     {
         question: "តើអាតូមជាអ្វី?ហើយបង្កើតឡើងដោយភាគល្អិតអ្វីខ្លះ?",
         answers: [
-            { text: "Shark", correct: false},
+            { text: "អាតូមគឺជាអង្គធាតុធំធេងមើលឃើញដោយភ្នែកទទេ", correct: false},
             { text: "អាតូមគឺជាភាគល្អិតតូចបំផុតនៃធាតុមួយ។អេឡិចត្រុង ប្រូតុង និងណឺត្រុង", correct: true},
-            { text: "Elephant", correct: false},
-            { text: "Giraffe", correct: false},
+            { text: "អាតូមមិនមានផ្ទុកអេឡិចត្រុង ប្រូតុង ឬណឺត្រុងនោះទេ", correct: false},
+            { text: "ធាតុគីមីគឺជាផ្នែកតូចបំផុតដែលបង្កើតបានជាអាតូម", correct: false},
         ]
     },
     {
