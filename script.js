@@ -133,7 +133,7 @@ function selectAnswer(e){
 
      // auto go to next question after 5 seconds the result is shown for watching 
     clearTimeout(autoNextTimer);
-    autoNextTimer = setTimeout(handleNextButton, 5000);
+    autoNextTimer = setTimeout(handleNextButton, 2000);
 }
 
 function showScore(){
