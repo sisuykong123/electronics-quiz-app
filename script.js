@@ -79,6 +79,7 @@ const nextButton = document.getElementById("next-btn");
 
 let currentQuestionIndex = 0;
 let score = 0;
+let autoNextTimer = null;
 
 function startQuiz(){
     currentQuestionIndex = 0;
@@ -106,6 +107,7 @@ function showQuestion(){
 }
 
 function resetState(){
+    clearTimeout(autoNextTimer);
     nextButton.style.display = "none";
     while(answerButtons.firstChild){
         answerButtons.removeChild(answerButtons.firstChild);
@@ -128,6 +130,10 @@ function selectAnswer(e){
         button.disabled = true;
     })
     nextButton.style.display = "block";
+
+     // auto go to next question after 5 seconds
+    clearTimeout(autoNextTimer);
+    autoNextTimer = setTimeout(handleNextButton, 5000);
 }
 
 function showScore(){
