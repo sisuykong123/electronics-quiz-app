@@ -80,21 +80,35 @@ const nextButton = document.getElementById("next-btn");
 let currentQuestionIndex = 0;
 let score = 0;
 let autoNextTimer = null;
+let quizQuestions = [];
+
+// Fisher-Yates shuffle: returns a new shuffled copy, original stays untouched
+function shuffleArray(array){
+    const shuffled = [...array];
+    for(let i = shuffled.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+}
 
 function startQuiz(){
     currentQuestionIndex = 0;
     score = 0;  
+    quizQuestions = shuffleArray(questions); // random question order every new quiz
     nextButton.innerHTML = "Next";
     showQuestion();
 }
 
 function showQuestion(){
     resetState();
-    let currentQuestion = questions[currentQuestionIndex];
+    let currentQuestion = quizQuestions[currentQuestionIndex];
     let questionNo = currentQuestionIndex + 1;
     questionElement.innerHTML = questionNo + ". " + currentQuestion.question;
 
-    currentQuestion.answers.forEach(answer => {
+    // random answer order every time the question is shown
+    const shuffledAnswers = shuffleArray(currentQuestion.answers);
+    shuffledAnswers.forEach(answer => {
         const button = document.createElement("button");
         button.innerHTML = answer.text;
         button.classList.add("btn"); 
@@ -131,21 +145,21 @@ function selectAnswer(e){
     })
     nextButton.style.display = "block";
 
-     // auto go to next question after 5 seconds the result is shown for watching 
+     // auto go to next question after 2 seconds the result is shown for watching 
     clearTimeout(autoNextTimer);
     autoNextTimer = setTimeout(handleNextButton, 2000);
 }
 
 function showScore(){
     resetState();
-    questionElement.innerHTML = `you scored ${score} out of ${questions.length}!`;
+    questionElement.innerHTML = `you scored ${score} out of ${quizQuestions.length}!`;
     nextButton.innerHTML = "Play Again";
     nextButton.style.display = "block";
 }
 
 function handleNextButton(){
     currentQuestionIndex++;
-    if(currentQuestionIndex < questions.length){
+    if(currentQuestionIndex < quizQuestions.length){
         showQuestion();
     } else{
         showScore();
@@ -153,7 +167,7 @@ function handleNextButton(){
 }
 
 nextButton.addEventListener("click", () => {
-    if(currentQuestionIndex < questions.length){
+    if(currentQuestionIndex < quizQuestions.length){
         handleNextButton();
     } else{
         startQuiz();
