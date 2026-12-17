@@ -2,27 +2,63 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="images/x-icon" href="./img/koompi.png">
-    <link rel="apple-touch-icon" href="./img/koompi.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Electronics Quiz</title>
+
+    <link rel="stylesheet" href="style.css?v=22">
+    <link rel="icon" type="image/x-icon" href="./img/koompi.png">
+    <link rel="apple-touch-icon" href="./img/koompi.png">
 </head>
 <body>
-    <div class="app">
+
+    <!-- Christmas result background -->
+    <div id="result-bg-animation"
+         class="result-bg-container"
+         aria-hidden="true">
+
+        <!-- Looping Christmas reindeer video -->
+        <video
+            id="result-video"
+            class="result-video"
+            src="./img/your-christmas-video.mp4"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="auto"
+            aria-hidden="true">
+        </video>
+
+        <canvas id="snow-canvas"></canvas>
+
+        <!-- Christmas lanterns -->
+        <div class="village-lanterns">
+            <div class="lantern" style="left: 12%;"></div>
+            <div class="lantern" style="left: 32%;"></div>
+            <div class="lantern" style="left: 68%;"></div>
+            <div class="lantern" style="left: 88%;"></div>
+        </div>
+    </div>
+
+    <!-- Quiz application -->
+    <div class="app" id="quiz-app">
+
         <h1>Electronics Quiz</h1>
+
         <div class="quiz">
             <h2 id="question">Question goes here</h2>
+
             <div id="answer-buttons">
-                <button class="btn">Answer1</button>
-                <button class="btn">Answer2</button>
-                <button class="btn">Answer3</button>
-                <button class="btn">Answer4</button>
+                <button class="btn">Answer 1</button>
+                <button class="btn">Answer 2</button>
+                <button class="btn">Answer 3</button>
+                <button class="btn">Answer 4</button>
             </div>
+
             <button id="next-btn">Next</button>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=16"></script>
 </body>
 </html>
